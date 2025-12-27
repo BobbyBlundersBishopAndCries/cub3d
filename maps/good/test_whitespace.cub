@@ -6,7 +6,7 @@
 
 
 
-NO textures/test/north.xpm
+NO textures/school/north.xpm
 
 
 
@@ -15,9 +15,9 @@ NO textures/test/north.xpm
 
 
 
-SO textures/test/south.xpm
-                        WE textures/test/west.xpm
-        EA textures/test/east.xpm            
+SO textures/school/south.xpm
+                        WE textures/school/west.xpm
+        EA textures/school/east.xpm            
 
         F 20,           20,             20
 C 200,          200,200

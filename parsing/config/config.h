@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eazmir <eazmir@student.42.fr>              +#+  +:+       +#+        */
+/*   By: med <med@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 16:14:07 by eazmir            #+#    #+#             */
-/*   Updated: 2025/12/09 23:21:29 by eazmir           ###   ########.fr       */
+/*   Updated: 2025/12/27 04:02:51 by med              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ typedef struct s_cub
 
 int				ft_checker2(char *line);
 int				ft_check_space_on_map(char **map, int height, int width);
+int				check_trailing_map_content(char **map, int height);
 int				ft_getcolors(t_cub *game);
 int				ft_check_txt_error(t_cub *game, t_texturse *txt);
 int				ft_check_mltple_txtrse(char **maps, int height);

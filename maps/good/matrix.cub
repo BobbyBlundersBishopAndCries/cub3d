@@ -1,10 +1,10 @@
-NO textures/matrix.xpm
-SO textures/matrix.xpm
-WE textures/matrix.xpm
-EA textures/matrix.xpm
+NO textures/custom/matrix_north.xpm
+SO textures/custom/matrix_south.xpm
+WE textures/custom/matrix_west.xpm
+EA textures/custom/matrix_east.xpm
 
-F 0,0,0
-C 0,0,0
+F 0,20,0
+C 0,50,0
 
 111111111111111111111
 101000001000000000001

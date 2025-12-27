@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   start_game.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eazmir <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: med <med@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/14 11:10:52 by eazmir            #+#    #+#             */
-/*   Updated: 2025/12/14 11:11:09 by eazmir           ###   ########.fr       */
+/*   Updated: 2025/12/24 04:26:40 by med              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,5 @@ int	start(int ac, char **args, t_game *game)
 	}
 	game->cub = cub;
 	game->txt = txt;
-	debug_game(cub, txt);
 	return (1);
 }

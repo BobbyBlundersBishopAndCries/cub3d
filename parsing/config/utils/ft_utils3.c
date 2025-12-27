@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils3.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eazmir <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: med <med@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/07 00:28:14 by eazmir            #+#    #+#             */
-/*   Updated: 2025/09/07 00:29:24 by eazmir           ###   ########.fr       */
+/*   Updated: 2025/12/27 03:58:50 by med              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,10 +70,18 @@ char	**get_rgb_components(char **maps, char key, int height)
 {
 	char	*line;
 	char	**rgb;
+	int		i;
 
 	line = ft_getlines(maps, key, height);
 	if (!line)
 		return (NULL);
+	i = 0;
+	while (line[i])
+	{
+		if (line[i] == ',' && line[i + 1] == ',')
+			return (NULL);
+		i++;
+	}
 	rgb = ft_split(line, ',');
 	if (ft_count_color(rgb) != 3)
 		return (NULL);

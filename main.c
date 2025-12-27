@@ -1,50 +1,67 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: med <med@student.42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/23 00:00:00 by med               #+#    #+#             */
+/*   Updated: 2025/12/27 07:02:57 by med              ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "include/cub3d.h"
-#include "mlx.h"
+#include "rendering/rendering.h"
+#include "mlx/mlx.h"
 
-void init_textures(t_game *game)
+static int	init_game_struct(t_game **game)
 {
-    t_texturse *t = game->txt;
-
-    t->img_no = mlx_xpm_file_to_image(game->mlx, t->no, &t->width, &t->height);
-    t->img_so = mlx_xpm_file_to_image(game->mlx, t->so, &t->width, &t->height);
-    t->img_we = mlx_xpm_file_to_image(game->mlx, t->we, &t->width, &t->height);
-    t->img_ea = mlx_xpm_file_to_image(game->mlx, t->ea, &t->width, &t->height);
-    if (!t->img_no || !t->img_so || !t->img_we || !t->img_ea)
-    {
-        error("Texture not found");
-        ft_malloc(0, 0);
-        exit(0);
-    }
+	*game = malloc(sizeof(t_game));
+	if (!*game)
+		return (0);
+	(*game)->mlx = mlx_init();
+	if (!(*game)->mlx)
+	{
+		free(*game);
+		return (0);
+	}
+	return (1);
 }
 
-void test_texture(t_game *game)
+static int	setup_window(t_game *game)
 {
-    void *win;
-
-    win = mlx_new_window(game->mlx, 400, 400, "Texture test");
-    mlx_put_image_to_window(game->mlx, win,game->txt->img_so, 0, 0);
-    mlx_loop(game->mlx);
+	game->win = mlx_new_window(game->mlx, WIN_WIDTH, WIN_HEIGHT, "cub3D");
+	if (!game->win)
+		return (0);
+	return (1);
 }
 
-int main(int argc, char *argv[])
+static void	setup_hooks(t_game *game)
 {
-    t_game *game;
-
-    game = malloc(sizeof(t_game));
-    if (!game)
-        return (0);
-    game->mlx = mlx_init();
-    if (!game->mlx)
-        return (0);
-    if (!start(argc, argv, game))
-        return (0);
-    init_textures(game);
-    printf("|--------------------------test-----------------------------------|");
-    test_texture(game);
-    printf("--------test---------->%d\n",game->txt->width);
-    printf("----------test-------->%d\n",game->txt->height);
-    printf("-----------test-------->%p\n", game->txt->img_ea);
-    free(game);
-    return (1);
+	mlx_hook(game->win, 2, 1L << 0, key_hook, game);
+	mlx_hook(game->win, 17, 0, exit_game, game);
 }
 
+int	main(int argc, char *argv[])
+{
+	t_game	*game;
+
+	if (!init_game_struct(&game))
+		return (0);
+	if (!start(argc, argv, game))
+	{
+		free(game);
+		return (0);
+	}
+	if (!init_render(game))
+	{
+		printf("Error\nFailed to initialize rendering\n");
+		return (0);
+	}
+	if (!setup_window(game))
+		return (0);
+	render(game);
+	setup_hooks(game);
+	mlx_loop(game->mlx);
+	return (0);
+}

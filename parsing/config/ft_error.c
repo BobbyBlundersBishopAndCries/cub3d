@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_error.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eazmir <eazmir@student.42.fr>              +#+  +:+       +#+        */
+/*   By: med <med@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 16:21:46 by eazmir            #+#    #+#             */
-/*   Updated: 2025/12/09 23:21:28 by eazmir           ###   ########.fr       */
+/*   Updated: 2025/12/27 03:58:50 by med              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,11 @@ int	ft_check_eorr(char **map, int height, int width)
 	else if (ft_check_space_on_map(map, height, width) == 0)
 	{
 		error("Map contains invalid spaces");
+		return (0);
+	}
+	else if (check_trailing_map_content(map, height) == 0)
+	{
+		error("Map has disconnected sections or trailing content");
 		return (0);
 	}
 	return (1);

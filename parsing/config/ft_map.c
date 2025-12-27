@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_map.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eazmir <eazmir@student.42.fr>              +#+  +:+       +#+        */
+/*   By: med <med@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 17:51:01 by eazmir            #+#    #+#             */
-/*   Updated: 2025/12/09 23:21:28 by eazmir           ###   ########.fr       */
+/*   Updated: 2025/12/27 03:58:50 by med              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,35 @@ int	ft_check_characters(char **map, int height, int width)
 			{
 				return (0);
 			}
+			j++;
+		}
+		i++;
+	}
+	return (1);
+}
+
+int	check_trailing_map_content(char **map, int height)
+{
+	int	i;
+	int	j;
+	int	found_end;
+
+	i = 0;
+	while (i < height)
+	{
+		j = 0;
+		found_end = 0;
+		while (map[i][j])
+		{
+			if (found_end && (map[i][j] == '1' || map[i][j] == '0'))
+				return (0);
+			if (map[i][j] != '1' && map[i][j] != '0' && map[i][j] != 'N'
+				&& map[i][j] != 'S' && map[i][j] != 'E' && map[i][j] != 'W'
+				&& map[i][j] != ' ' && map[i][j] != '\t' && map[i][j] != '\n')
+				return (1);
+			if ((map[i][j] == ' ' || map[i][j] == '\t') && j > 0
+				&& (map[i][j - 1] == '1' || map[i][j - 1] == '0'))
+				found_end = 1;
 			j++;
 		}
 		i++;
